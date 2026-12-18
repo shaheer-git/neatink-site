@@ -15,7 +15,8 @@ A static site: plain HTML, CSS and one small script. No framework and no build s
 | `assets/og-image.jpg` | 1200×630 preview image for WhatsApp, Facebook, X and LinkedIn. |
 | `assets/icons/`, `favicon.ico`, `site.webmanifest` | Favicons and home-screen icons. |
 | `robots.txt`, `sitemap.xml` | For search engines. |
-| `404.html`, `privacy.html`, `terms.html` | Not-found page, plus two placeholder pages. The placeholders are set to `noindex`. |
+| `404.html` | Not-found page. |
+| `privacy.html`, `terms.html` | Privacy policy and terms of service (refunds included), drafted for Indian law. |
 | `_headers` | Caching and security headers for Netlify or Cloudflare Pages. |
 | `.htaccess` | The same headers, plus gzip and the custom 404, for Apache hosting (cPanel, Hostinger). |
 
@@ -39,7 +40,7 @@ Then open http://localhost:8080.
    - `/login` for logging in.
 
    Change these if the app lives somewhere else.
-3. **Privacy and terms.** Write the real policies in `privacy.html` and `terms.html`. Payment gateways in India ask for these, and usually also for a refund policy and a contact page. When they're done, remove `noindex` from them and add them to `sitemap.xml`.
+3. **Privacy and terms.** Both are filled in and listed in `sitemap.xml`. Have an advocate review them before you take payments. If the business address, Grievance Officer or contact details change, update both pages and the Organization block in the home page JSON-LD. Payment gateways in India also usually ask for a contact page.
 4. **Social links.** Add your real profile URLs in the footer comment in `index.html`, then uncomment it.
 5. **HTTPS.** Once HTTPS works, uncomment the redirect in `.htaccess` (or turn on "force HTTPS" at your host), so only `https://neatink.in` is served.
 6. **Contact details.** Add a contact page with a real email and phone, then add them to the Organization block in the home page JSON-LD (`email`, `telephone`, `address`, `sameAs`).
@@ -54,6 +55,7 @@ Then open http://localhost:8080.
 - If you edit `assets/js/main.js` or `assets/css/page.css`, bump `?v=1` to `?v=2` in every page that links it, because both are cached for a year.
 - The header and footer are repeated in each page. If you add or rename a page, update the nav, the footer and `sitemap.xml` everywhere.
 - Every page's FAQ is also in its JSON-LD block. Keep the two word-for-word the same.
+- **Prices** appear in several places. When one changes, update all of them: the home page price list, the home FAQ "How much does it cost?" (page and JSON-LD), the `offers` in the home JSON-LD, the estimate in `assets/js/main.js` (per-page prices only), and the price list, FAQ, meta description and JSON-LD of the matching service page.
 - Update `<lastmod>` in `sitemap.xml` when the page content changes.
 
 ## Speed
