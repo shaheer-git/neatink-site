@@ -11,6 +11,13 @@ AddDefaultCharset utf-8
 # RewriteCond %{HTTP_HOST} ^www\. [NC]
 # RewriteRule ^ https://neatink.in%{REQUEST_URI} [L,R=301]
 
+# Send /index.html (and /folder/index.html) to the clean URL, so each page has one address
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json application/manifest+json image/svg+xml image/x-icon
 </IfModule>
@@ -23,8 +30,8 @@ AddDefaultCharset utf-8
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
-  # Bump ?v= in index.html whenever main.js changes.
-  <FilesMatch "\.js$">
+  # Bump ?v= in the HTML pages whenever main.js or page.css changes.
+  <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.(png|jpg|svg|ico|webmanifest)$">

@@ -5,8 +5,11 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-# Bump ?v= in index.html whenever main.js changes.
+# Bump ?v= in the HTML pages whenever main.js or page.css changes.
 /assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/icons/*
